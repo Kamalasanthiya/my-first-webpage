@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Skills Test</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      padding: 20px; 
+      /* Colorful gradient background */
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad390, #6a89cc, #b8e994);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      color: #000;
+    }
+
+    /* Gradient animation */
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    nav a { margin: 0 10px; text-decoration: none; color: #000; font-weight: bold; }
+    table, th, td { border: 1px solid black; border-collapse: collapse; padding: 5px; background: #fff; }
+    form { margin-top: 20px; background: #fff; padding: 10px; border-radius: 8px; }
+    input, textarea { display: block; margin-bottom: 10px; padding: 5px; width: 200px; }
+    button { padding: 5px 10px; }
+    #form-feedback { font-weight: bold; }
+    .dark { background: #111 !important; color: #eee; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Welcome to the Web Skills Test</h1>
+  </header>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </nav>
+
+  <section>
+    <h2>Student List</h2>
+    <table id="student-table">
+      <tr><th>Name</th><th>Age</th><th>Skill</th></tr>
+      <tr><td>santhiya</td><td>20</td><td>HTML</td></tr>
+      <tr><td>gopi</td><td>22</td><td>CSS</td></tr>
+      <tr><td>ranjani</td><td>21</td><td>JavaScript</td></tr>
+    </table>
+    <p id="student-counter">Total Students: 3</p>
+
+    <h3>Add Student</h3>
+    <form id="add-student-form">
+      <input type="text" id="sname" placeholder="Name">
+      <input type="number" id="sage" placeholder="Age">
+      <input type="text" id="sskill" placeholder="Skill">
+      <button type="submit">Add Student</button>
+    </form>
+
+    <h2>Contact Form</h2>
+    <form id="contact-form">
+      <label>Name: <input type="text" id="name"></label>
+      <label>Email: <input type="email" id="email"></label>
+      <label>Message: <textarea id="message"></textarea></label>
+      <button type="submit">Submit</button>
+    </form>
+    <p id="form-feedback"></p>
+
+    <button id="theme-toggle">Change Theme</button>
+  </section>
+
+  <script>
+    // Show welcome alert
+    window.onload = function() {
+      alert("Welcome to the Skills Test!");
+      updateCount();
+    };
+
+    // Contact form validation
+    document.getElementById("contact-form").onsubmit = function(e) {
+      e.preventDefault();
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let msg = document.getElementById("message").value.trim();
+      let fb = document.getElementById("form-feedback");
+      if(!name || !email || !msg) {
+        fb.textContent = "❌ Please fill in all fields.";
+        fb.style.color = "red";
+      } else {
+        fb.textContent = "✅ Form submitted successfully!";
+        fb.style.color = "green";
+        this.reset();
+      }
+    };
+
+    // Theme toggle (dark mode)
+    document.getElementById("theme-toggle").onclick = function() {
+      document.body.classList.toggle("dark");
+    };
+
+    // Student counter
+    function updateCount() {
+      let rows = document.querySelectorAll("#student-table tr").length - 1;
+      document.getElementById("student-counter").textContent = "Total Students: " + rows;
+    }
+
+    // Add student
+    document.getElementById("add-student-form").onsubmit = function(e) {
+      e.preventDefault();
+      let name = document.getElementById("sname").value.trim();
+      let age = document.getElementById("sage").value.trim();
+      let skill = document.getElementById("sskill").value.trim();
+      if(name && age && skill) {
+        let row = document.getElementById("student-table").insertRow();
+        row.insertCell(0).textContent = name;
+        row.insertCell(1).textContent = age;
+        row.insertCell(2).textContent = skill;
+        updateCount();
+        this.reset();
+      } else {
+        alert("Fill in all student fields!");
+      }
+    };
+  </script>
+</body>
+</html>
